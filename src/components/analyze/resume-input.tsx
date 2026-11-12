@@ -14,7 +14,7 @@ interface ResumeInputProps {
   onFileChange: (f: File | null) => void;
   pastedText: string;
   onPastedTextChange: (t: string) => void;
-  error?: string;
+  error?: string | undefined;
 }
 
 export function ResumeInput({ mode, onModeChange, file, onFileChange, pastedText, onPastedTextChange, error }: ResumeInputProps) {

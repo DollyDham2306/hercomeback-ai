@@ -63,10 +63,10 @@ export function validateAnalysisInput(v: AnalysisFormValues): Partial<Record<"re
   }
 
   const role = roleSchema.safeParse(v.targetRole);
-  if (!role.success) errors.targetRole = role.error.issues[0].message;
+  if (!role.success) errors.targetRole = role.error.issues[0]?.message ?? "Check the role.";
 
   const industry = industrySchema.safeParse(v.industry);
-  if (!industry.success) errors.industry = industry.error.issues[0].message;
+  if (!industry.success) errors.industry = industry.error.issues[0]?.message ?? "Check the industry.";
 
   if (!v.consent) errors.consent = "Please confirm you agree to how your resume is processed.";
 

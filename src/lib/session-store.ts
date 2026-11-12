@@ -7,9 +7,9 @@ const KEY = "hercomeback:submission";
 
 export interface StoredSubmission {
   targetRole: string;
-  industry?: string;
+  industry?: string | undefined;
   resumeSource: "upload" | "paste";
-  fileName?: string;
+  fileName?: string | undefined;
   submittedAt: string;
 }
 
