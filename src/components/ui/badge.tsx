@@ -14,6 +14,16 @@ const badgeVariants = cva(
         destructive:
           "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
         outline: "text-foreground",
+        evidence: "border-transparent bg-teal-soft text-accent-foreground",
+        inference: "border-dashed border-primary/50 bg-primary-soft/60 text-primary",
+        demonstrated: "border-transparent bg-demonstrated-soft text-demonstrated",
+        transferable: "border-transparent bg-transferable-soft text-transferable",
+        validate: "border-transparent bg-validate-soft text-validate",
+        gap: "border-transparent bg-gap-soft text-gap",
+        outdated: "border-transparent bg-outdated-soft text-outdated",
+        free: "border-transparent bg-demonstrated-soft text-demonstrated",
+        paid: "border-validate/40 bg-validate-soft text-validate",
+        demo: "border-validate/40 bg-validate-soft text-validate uppercase tracking-wider",
       },
     },
     defaultVariants: {
