@@ -206,7 +206,7 @@ export const sampleReport: ComebackReport = {
       ],
     },
     {
-      label: "Days 31–60",
+      label: "Days 31-60",
       focus: "Build proof",
       actions: [
         "Complete Jira Fundamentals and Asana Academy basics.",
@@ -215,7 +215,7 @@ export const sampleReport: ComebackReport = {
       ],
     },
     {
-      label: "Days 61–90",
+     label: "Days 61-90",
       focus: "Apply with confidence",
       actions: [
         "Publish your process case study on LinkedIn.",
@@ -224,4 +224,56 @@ export const sampleReport: ComebackReport = {
       ],
     },
   ],
+    linkedInOptimisation: {
+    headline:
+      "Operations Professional | Aspiring Project Coordinator | Scheduling & Stakeholder Coordination",
+    aboutSection:
+      "Operations professional with experience in scheduling, coordination, administration and stakeholder communication. Interested in applying these transferable skills in a Project Coordinator role.",
+    skillsToHighlight: [
+      "Project coordination",
+      "Scheduling",
+      "Stakeholder communication",
+      "Documentation",
+      "Reporting",
+    ],
+    profileActions: [
+      "Update your headline to reflect your target role.",
+      "Add a professional About section.",
+      "Highlight relevant skills and previous responsibilities.",
+      "Connect with professionals in project coordination.",
+    ],
+  },
+  interviewPreparation: {
+    likelyQuestions: [
+      {
+        question: "Tell me about your previous coordination experience.",
+        whyAsked:
+          "The interviewer wants to understand how your previous responsibilities relate to project coordination.",
+        answerGuidance:
+          "Use a genuine example from your operations or administrative work. Explain the situation, your actions and the result.",
+      },
+      {
+        question: "How do you manage competing priorities?",
+        whyAsked:
+          "Project coordinators often manage several deadlines and stakeholders.",
+        answerGuidance:
+          "Describe a real example of how you organised tasks, communicated priorities and followed up.",
+      },
+      {
+        question: "Why are you interested in returning to work?",
+        whyAsked:
+          "The interviewer wants to understand your motivation and readiness.",
+        answerGuidance:
+          "Focus on your motivation, relevant strengths and the steps you have taken to prepare for your return.",
+      },
+    ],
+    careerBreakGuidance:
+      "If asked about a career break, explain it briefly in terms you are comfortable sharing, then redirect the conversation towards your experience, current readiness and interest in the role.",
+    preparationActions: [
+      "Practise answering role-specific questions using real examples.",
+      "Prepare two or three examples of coordination and problem-solving.",
+      "Review the job description and identify relevant skills.",
+      "Prepare questions to ask the interviewer.",
+    ],
+  },
 };

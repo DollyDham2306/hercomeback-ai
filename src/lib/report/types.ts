@@ -71,9 +71,25 @@ export interface ResumeImprovement {
 }
 
 export interface RoadmapPhase {
-  label: "First 30 days" | "Days 31–60" | "Days 61–90";
+  label: "First 30 days" | "Days 31-60" | "Days 61-90";
   focus: string;
   actions: string[];
+}
+export interface LinkedInOptimisation {
+  headline: string;
+  aboutSection: string;
+  skillsToHighlight: string[];
+  profileActions: string[];
+}
+
+export interface InterviewPreparation {
+  likelyQuestions: {
+    question: string;
+    whyAsked: string;
+    answerGuidance: string;
+  }[];
+  careerBreakGuidance: string;
+  preparationActions: string[];
 }
 
 export interface ComebackReport {
@@ -90,4 +106,6 @@ export interface ComebackReport {
   portfolioProjects: PortfolioProject[];
   resumeImprovements: ResumeImprovement[];
   roadmap: RoadmapPhase[];
+  linkedInOptimisation: LinkedInOptimisation;
+  interviewPreparation: InterviewPreparation;
 }

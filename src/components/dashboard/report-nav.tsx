@@ -7,6 +7,8 @@ export const REPORT_SECTIONS = [
   { id: "projects", label: "Portfolio projects" },
   { id: "improvements", label: "Resume improvements" },
   { id: "roadmap", label: "30/60/90 roadmap" },
+  { id: "linkedin", label: "LinkedIn optimisation" },
+  { id: "interview", label: "Interview preparation" },
 ] as const;
 
 export function ReportNav() {

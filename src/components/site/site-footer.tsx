@@ -13,7 +13,7 @@ export function SiteFooter() {
         </div>
         <nav className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm" aria-label="Footer">
           <Link to="/analyze" className="text-muted-foreground hover:text-foreground">Start analysis</Link>
-          <Link to="/dashboard" className="text-muted-foreground hover:text-foreground">Sample report</Link>
+          <Link to="/dashboard" className="text-muted-foreground hover:text-foreground">Career report</Link>
           <Link to="/privacy" className="text-muted-foreground hover:text-foreground">Privacy & your data</Link>
           <Link to="/privacy" hash="delete" className="text-muted-foreground hover:text-foreground">Delete my data</Link>
         </nav>

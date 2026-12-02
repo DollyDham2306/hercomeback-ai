@@ -1,3 +1,4 @@
+
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Award,
@@ -8,6 +9,8 @@ import {
   FolderKanban,
   Info,
   Layers,
+  Linkedin,
+  MessagesSquare,
   PenLine,
   Sparkles,
   Trash2,
@@ -27,13 +30,13 @@ import { deleteAllLocalData, readSubmission, type StoredSubmission } from "@/lib
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Sample comeback report — HerComeback AI" },
+      { title: "Your comeback report — HerComeback AI" },
       {
         name: "description",
-        content: "A demonstration career re-entry report: transferable skills, competency mapping, free courses and a 30/60/90-day plan.",
+        content: "Your personalised career comeback report: transferable skills, competency mapping, courses, certifications, LinkedIn optimisation, interview preparation and a 30/60/90-day plan.",
       },
-      { property: "og:title", content: "Sample comeback report — HerComeback AI" },
-      { property: "og:description", content: "See what a HerComeback AI career re-entry report looks like." },
+      { property: "og:title", content: "Your comeback report — HerComeback AI" },
+      { property: "og:description", content: "Explore your personalised HerComeback AI career comeback report." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -44,16 +47,21 @@ export const Route = createFileRoute("/dashboard")({
 function DashboardPage() {
   const report = getReport();
   const [submission, setSubmission] = useState<StoredSubmission | null>(null);
+
   useEffect(() => setSubmission(readSubmission()), []);
 
   return (
     <div className="container-page py-10 md:py-14">
       {report.isDemo && (
-        <div role="note" className="mb-8 flex flex-col gap-3 rounded-2xl border border-validate/40 bg-validate-soft p-4 sm:flex-row sm:items-center sm:p-5">
+        <div
+          role="note"
+          className="mb-8 flex flex-col gap-3 rounded-2xl border border-validate/40 bg-validate-soft p-4 sm:flex-row sm:items-center sm:p-5"
+        >
           <Badge variant="demo" className="w-fit">Demonstration</Badge>
           <p className="flex-1 text-sm text-foreground">
-            This is <strong>sample data for a fictional person</strong>, shown to illustrate the report. AI analysis isn't connected
-            yet, so {submission ? "your resume has not been analysed" : "no real resume has been analysed"}.
+            This is <strong>sample data for a fictional person</strong>, shown to illustrate the report.
+            AI analysis isn't connected yet, so{" "}
+            {submission ? "your resume has not been analysed" : "no real resume has been analysed"}.
           </p>
         </div>
       )}
@@ -69,6 +77,7 @@ function DashboardPage() {
             {report.generatedAt}
           </p>
         </div>
+
         {submission && (
           <div className="rounded-2xl border border-border bg-card p-4 text-sm shadow-soft md:max-w-xs">
             <p className="font-semibold">You entered</p>
@@ -99,8 +108,12 @@ function DashboardPage() {
       <div className="mb-8 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-secondary/50 p-4 text-sm">
         <Info className="size-4 text-muted-foreground" />
         <span className="font-medium">How to read this:</span>
-        <span className="inline-flex items-center gap-2"><SourceBadge source="resume" /> backed by text in the resume</span>
-        <span className="inline-flex items-center gap-2"><SourceBadge source="inferred" /> a suggestion to confirm — not a fact</span>
+        <span className="inline-flex items-center gap-2">
+          <SourceBadge source="resume" /> backed by text in the resume
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <SourceBadge source="inferred" /> a suggestion to confirm — not a fact
+        </span>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[13rem_1fr]">
@@ -244,8 +257,93 @@ function DashboardPage() {
             </ol>
           </ReportSection>
 
+          <ReportSection
+            id="linkedin"
+            icon={Linkedin}
+            title="LinkedIn profile optimisation"
+            description="Build a professional LinkedIn presence aligned with your target role."
+          >
+            <div className="space-y-4">
+              <div>
+                <p className="eyebrow">Suggested headline</p>
+                <p className="mt-2 text-sm">{report.linkedInOptimisation.headline}</p>
+              </div>
+
+              <div>
+                <p className="eyebrow">About section</p>
+                <p className="mt-2 whitespace-pre-line text-sm">
+                  {report.linkedInOptimisation.aboutSection}
+                </p>
+              </div>
+
+              <div>
+                <p className="eyebrow">Skills to highlight</p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {report.linkedInOptimisation.skillsToHighlight.map((skill) => (
+                    <li key={skill} className="rounded-full border border-border px-3 py-1 text-sm">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <p className="eyebrow">Profile improvement actions</p>
+                <ul className="mt-2 space-y-2 text-sm">
+                  {report.linkedInOptimisation.profileActions.map((action) => (
+                    <li key={action}>• {action}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </ReportSection>
+
+          <ReportSection
+            id="interview"
+            icon={MessagesSquare}
+            title="Interview preparation"
+            description="Prepare confidently with role-specific questions and practical guidance."
+          >
+            <div className="space-y-5">
+              <div>
+                <p className="eyebrow">Likely interview questions</p>
+                <div className="mt-3 space-y-4">
+                  {report.interviewPreparation.likelyQuestions.map((item, index) => (
+                    <div key={index} className="rounded-xl border border-border p-4">
+                      <p className="font-medium">{item.question}</p>
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        <strong>Why they ask:</strong> {item.whyAsked}
+                      </p>
+                      <p className="mt-2 text-sm">
+                        <strong>Answer guidance:</strong> {item.answerGuidance}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="eyebrow">Addressing a career break</p>
+                <p className="mt-2 text-sm">
+                  {report.interviewPreparation.careerBreakGuidance}
+                </p>
+              </div>
+
+              <div>
+                <p className="eyebrow">Preparation checklist</p>
+                <ul className="mt-2 space-y-2 text-sm">
+                  {report.interviewPreparation.preparationActions.map((action) => (
+                    <li key={action}>• {action}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </ReportSection>
+
           <div className="flex flex-col items-start gap-3 rounded-2xl bg-ink-gradient p-6 text-ink-foreground sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm">Want this for your own resume? Real AI analysis is coming in the next phase.</p>
+            <p className="text-sm">
+              Your career comeback journey starts here. Explore your personalised recommendations and next steps.
+            </p>
             <Button asChild variant="onInk" className="rounded-full">
               <Link to="/analyze">Go to the form</Link>
             </Button>
