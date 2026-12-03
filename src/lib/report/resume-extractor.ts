@@ -1,4 +1,6 @@
-﻿import { PDFParse } from "pdf-parse";
+﻿
+import { CanvasFactory } from "pdf-parse/worker";
+import { PDFParse } from "pdf-parse";
 import mammoth from "mammoth";
 
 const MAX_TEXT_LENGTH = 20000;
@@ -10,7 +12,10 @@ export async function extractResumeText(file: File): Promise<string> {
   let extractedText = "";
 
   if (fileName.endsWith(".pdf")) {
-    const parser = new PDFParse({ data: buffer });
+    const parser = new PDFParse({
+      data: buffer,
+      CanvasFactory,
+    });
 
     try {
       const result = await parser.getText();
