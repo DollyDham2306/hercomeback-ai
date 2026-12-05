@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Report PDF export uses native browser printing of the existing dashboard with print-only CSS; this keeps exported content identical to the displayed report without dependencies or analysis changes.
+- Uploaded PDF text extraction uses unpdf's bundled serverless PDF.js build, never native canvas bindings, so resume parsing works in the hosted server runtime.
