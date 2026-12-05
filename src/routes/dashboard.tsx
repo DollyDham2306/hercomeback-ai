@@ -3,6 +3,7 @@ import {
   Award,
   BookOpen,
   CalendarRange,
+  Download,
   ExternalLink,
   FileText,
   FolderKanban,
@@ -221,7 +222,7 @@ function DashboardPage() {
   }, []);
 
   return (
-    <div className="container-page py-10 md:py-14">
+    <div className="comeback-report container-page py-10 md:py-14">
 
       {/* DEMONSTRATION NOTICE */}
 
@@ -251,18 +252,31 @@ function DashboardPage() {
 
       {/* REPORT HEADER */}
 
-      <div className="mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="report-heading mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="space-y-2">
+          <p className="report-print-brand hidden font-display text-xl text-primary">
+            HerComeback AI
+          </p>
           <p className="eyebrow text-teal">
             Comeback report
           </p>
 
+          <div className="flex flex-wrap items-center gap-4">
           <h1 className="text-3xl font-medium sm:text-4xl">
             {report.candidateName} →{" "}
             <span className="text-primary">
               {report.targetRole}
             </span>
           </h1>
+            <Button
+              type="button"
+              className="report-print-hide shrink-0"
+              title="Open the print dialog, then choose Save as PDF"
+              onClick={() => window.print()}
+            >
+              <Download aria-hidden="true" /> Download PDF
+            </Button>
+          </div>
 
           <p className="text-sm text-muted-foreground">
             {report.industry && (
@@ -275,7 +289,7 @@ function DashboardPage() {
         </div>
 
         {submission && (
-          <div className="rounded-2xl border border-border bg-card p-4 text-sm shadow-soft md:max-w-xs">
+          <div className="report-print-hide rounded-2xl border border-border bg-card p-4 text-sm shadow-soft md:max-w-xs">
             <p className="font-semibold">
               You entered
             </p>
@@ -340,7 +354,7 @@ function DashboardPage() {
 
       {/* MAIN REPORT LAYOUT */}
 
-      <div className="grid gap-8 lg:grid-cols-[13rem_1fr]">
+      <div className="report-layout grid gap-8 lg:grid-cols-[13rem_1fr]">
         <aside>
           <ReportNav />
         </aside>
@@ -864,7 +878,7 @@ function DashboardPage() {
 
           {/* RETURN TO ANALYSIS FORM */}
 
-          <div className="flex flex-col items-start gap-3 rounded-2xl bg-ink-gradient p-6 text-ink-foreground sm:flex-row sm:items-center sm:justify-between">
+          <div className="report-print-hide flex flex-col items-start gap-3 rounded-2xl bg-ink-gradient p-6 text-ink-foreground sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm">
               Your career comeback journey starts here. Explore your personalised recommendations and next steps.
             </p>

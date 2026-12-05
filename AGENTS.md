@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Report PDF export uses native browser printing of the existing dashboard with print-only CSS; this keeps exported content identical to the displayed report without dependencies or analysis changes.

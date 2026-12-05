@@ -229,3 +229,176 @@
 
 /* Status classes built dynamically in the competency map */
 @source inline("bg-{demonstrated,transferable,validate,gap,outdated}-soft text-{demonstrated,transferable,validate,gap,outdated}");
+
+/* Native report printing: screen styles and the underlying report stay intact. */
+@page comeback-report {
+  size: A4;
+  margin: 16mm 14mm 18mm;
+
+  /* Page margin boxes are supported in modern Chromium; other browsers omit them. */
+  @bottom-left {
+    content: "HerComeback AI · Comeback report";
+    font-family: "Manrope", sans-serif;
+    font-size: 8pt;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "Manrope", sans-serif;
+    font-size: 8pt;
+  }
+}
+
+@media print {
+  body:has(.comeback-report) {
+    page: comeback-report;
+    background: var(--card);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body:has(.comeback-report) header:has(nav),
+  body:has(.comeback-report) main ~ footer,
+  body:has(.comeback-report) [data-sonner-toaster],
+  body:has(.comeback-report) [role="dialog"],
+  body:has(.comeback-report) [data-slot="sheet-overlay"],
+  .comeback-report .report-print-hide,
+  .comeback-report nav,
+  .comeback-report aside,
+  .comeback-report button,
+  .comeback-report input {
+    display: none !important;
+  }
+
+  body:has(.comeback-report) div:has(> main),
+  body:has(.comeback-report) main {
+    display: block;
+    min-height: 0;
+  }
+
+  .comeback-report {
+    page: comeback-report;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    font-size: 10pt;
+    line-height: 1.5;
+    background: var(--card);
+    overflow-wrap: anywhere;
+  }
+
+  .comeback-report *,
+  .comeback-report *::before,
+  .comeback-report *::after {
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .comeback-report .report-print-brand {
+    display: block;
+    margin-bottom: 4mm;
+  }
+
+  .comeback-report .report-heading {
+    display: block;
+    margin-bottom: 6mm;
+    break-inside: avoid;
+  }
+
+  .comeback-report h1 {
+    font-size: 22pt;
+    line-height: 1.25;
+  }
+
+  .comeback-report h2 {
+    font-size: 16pt;
+    line-height: 1.3;
+  }
+
+  .comeback-report h1,
+  .comeback-report h2,
+  .comeback-report h3 {
+    letter-spacing: 0;
+    break-after: avoid;
+  }
+
+  .comeback-report p,
+  .comeback-report blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Single-column flow lets even oversized items continue onto the next page. */
+  .comeback-report .grid {
+    display: block;
+  }
+
+  .comeback-report .grid > * + * {
+    margin-top: 4mm;
+  }
+
+  .comeback-report .report-layout > * + * {
+    margin-top: 0;
+  }
+
+  .comeback-report section {
+    padding: 5mm 0 0;
+    margin-top: 6mm;
+    border: 0;
+    border-top: 1pt solid var(--border);
+    border-radius: 0;
+    background: var(--card);
+    break-inside: auto;
+    overflow: visible;
+  }
+
+  .comeback-report section header {
+    margin-bottom: 4mm;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .comeback-report article,
+  .comeback-report li,
+  .comeback-report dl,
+  .comeback-report tr,
+  .comeback-report section .rounded-xl,
+  .comeback-report [role="note"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .comeback-report article,
+  .comeback-report section li.rounded-xl {
+    display: block;
+  }
+
+  /* Competency groups may span many pages; keep individual rows together instead. */
+  .comeback-report section ul.rounded-xl {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .comeback-report article > * + *,
+  .comeback-report section li.rounded-xl > * + * {
+    margin-top: 2mm;
+  }
+
+  .comeback-report section .overflow-hidden,
+  .comeback-report section .overflow-x-auto {
+    overflow: visible;
+    max-height: none;
+  }
+
+  .comeback-report thead {
+    display: table-header-group;
+  }
+
+  .comeback-report a {
+    text-decoration: underline;
+  }
+
+  .comeback-report a svg {
+    display: none;
+  }
+}
